@@ -4,4 +4,7 @@ dist
 .next
 coverage
 .env
+.env.*
+!.env.example
 CLAUDE.md
+*.tsbuildinfo
