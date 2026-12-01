@@ -3,8 +3,15 @@ node_modules
 dist
 .next
 coverage
+*.tsbuildinfo
+
+# Env files
 .env
 .env.*
 !.env.example
+
+# Agent
 CLAUDE.md
-*.tsbuildinfo
+
+# IDE
+.vscode
