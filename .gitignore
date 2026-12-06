@@ -5,6 +5,9 @@ dist
 coverage
 *.tsbuildinfo
 
+# Prisma
+apps/api/src/generated
+
 # Env files
 .env
 .env.*

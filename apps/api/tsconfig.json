@@ -1,7 +1,6 @@
 {
   "extends": "@subscription-platform/typescript-config/base.json",
   "compilerOptions": {
-    "rootDir": "./src",
     "outDir": "./dist",
     "resolvePackageJsonExports": true,
     "esModuleInterop": true,
@@ -18,5 +17,5 @@
     "noFallthroughCasesInSwitch": false,
     "types": ["node", "jest"]
   },
-  "include": ["./src"]
+  "include": ["./src", "./prisma.config.ts"]
 }

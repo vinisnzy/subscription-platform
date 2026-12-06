@@ -7,6 +7,7 @@ import { LoggerModule } from "nestjs-pino";
 import { EnvModule } from "./config/env/env.module";
 import { envSchema } from "./config/env/env.schema";
 import { EnvService } from "./config/env/env.service";
+import { DatabaseModule } from "./infra/database/database.module";
 
 @Module({
   imports: [
@@ -14,7 +15,6 @@ import { EnvService } from "./config/env/env.service";
       validate: (env) => envSchema.parse(env),
       isGlobal: true,
     }),
-    EnvModule,
     LoggerModule.forRootAsync({
       imports: [EnvModule],
       inject: [EnvService],
@@ -33,6 +33,8 @@ import { EnvService } from "./config/env/env.service";
         },
       }),
     }),
+    EnvModule,
+    DatabaseModule,
   ],
 })
 export class AppModule {}
