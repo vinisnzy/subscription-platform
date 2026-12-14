@@ -6,3 +6,43 @@ generator client {
 datasource db {
   provider = "postgresql"
 }
+
+enum UserRole {
+  USER
+  ADMIN
+}
+
+model User {
+  id               String    @id @db.Uuid @default(uuid())
+  email            String    @unique
+  name             String
+  passwordHash     String    @map("password_hash")
+  role             UserRole  @default(USER)
+  stripeCustomerId String?   @unique @map("stripe_customer_id")
+  createdAt        DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt        DateTime? @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  refreshTokens RefreshToken[]
+
+  @@map("users")
+}
+
+model RefreshToken {
+  id           String        @id @db.Uuid @default(uuid())
+  user         User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId       String        @map("user_id") @db.Uuid
+  tokenHash    String        @unique @map("token_hash")
+  familyId     String        @map("family_id") @db.Uuid
+  expiresAt    DateTime      @map("expires_at") @db.Timestamptz(3)
+  revokedAt    DateTime?     @map("revoked_at") @db.Timestamptz(3)
+  replacedById String?       @unique @db.Uuid @map("replaced_by_id")
+  replacedBy   RefreshToken? @relation(name: "RefreshTokenReplacement", fields: [replacedById], references: [id], onDelete: SetNull)
+  replaces     RefreshToken? @relation("RefreshTokenReplacement")
+  createdAt    DateTime      @default(now()) @map("created_at") @db.Timestamptz(3)
+  userAgent    String        @map("user_agent")
+  ip           String
+
+  @@index([userId])
+  @@index([familyId])
+  @@map("refresh_tokens")
+}
