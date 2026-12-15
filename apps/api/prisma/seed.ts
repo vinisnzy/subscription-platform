@@ -3,6 +3,7 @@ import "dotenv/config";
 import { PrismaPg } from "@prisma/adapter-pg";
 
 import { PrismaClient } from "../src/generated/prisma/client";
+import { seedCourses } from "./seed/courses";
 import { seedPlans } from "./seed/plans";
 import { seedUsers } from "./seed/users";
 
@@ -19,6 +20,7 @@ const prisma: PrismaClient = new PrismaClient({
 async function seed() {
   await seedPlans(prisma);
   await seedUsers(prisma);
+  await seedCourses(prisma);
 }
 
 seed()
