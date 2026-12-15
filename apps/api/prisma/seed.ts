@@ -4,6 +4,7 @@ import { PrismaPg } from "@prisma/adapter-pg";
 
 import { PrismaClient } from "../src/generated/prisma/client";
 import { seedPlans } from "./seed/plans";
+import { seedUsers } from "./seed/users";
 
 export function requireEnvVar(envVar: string): string {
   const value = process.env[envVar];
@@ -17,6 +18,7 @@ const prisma: PrismaClient = new PrismaClient({
 
 async function seed() {
   await seedPlans(prisma);
+  await seedUsers(prisma);
 }
 
 seed()
