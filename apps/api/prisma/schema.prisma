@@ -62,7 +62,7 @@ enum PlanInterval {
 
 model Plan {
   id            String       @id @default(uuid()) @db.Uuid
-  code          PlanCode
+  code          PlanCode     @unique
   name          String
   stripePriceId String?      @unique @map("stripe_price_id")
   priceCents    Int          @map("price_cents")
