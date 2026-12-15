@@ -1,0 +1,27 @@
+import "dotenv/config";
+
+import { PrismaPg } from "@prisma/adapter-pg";
+
+import { PrismaClient } from "../src/generated/prisma/client";
+import { seedPlans } from "./seed/plans";
+
+export function requireEnvVar(envVar: string): string {
+  const value = process.env[envVar];
+  if (!value) throw new Error(`Environment variable ${envVar} is not defined`);
+  return value;
+}
+
+const prisma: PrismaClient = new PrismaClient({
+  adapter: new PrismaPg({ connectionString: process.env["DATABASE_URL"] }),
+});
+
+async function seed() {
+  await seedPlans(prisma);
+}
+
+seed()
+  .catch((error) => {
+    console.error(error);
+    process.exitCode = 1;
+  })
+  .finally(() => prisma.$disconnect());
