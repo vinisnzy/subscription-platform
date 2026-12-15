@@ -177,3 +177,41 @@ model Invoice {
   @@index([subscriptionId])
   @@map("invoices")
 }
+
+model Course {
+  id          String    @id @default(uuid()) @db.Uuid
+  slug        String    @unique
+  title       String
+  description String?
+  coverUrl    String?   @map("cover_url")
+  published   Boolean
+  order       Int
+  createdAt   DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt   DateTime? @updatedAt @map("updated_at") @db.Timestamptz(3)
+  lessons     Lesson[]
+
+  @@map("courses")
+}
+
+enum LessonRequiredPlan {
+  FREE
+  PRO
+}
+
+model Lesson {
+  id              String             @id @default(uuid()) @db.Uuid
+  courseId        String             @map("course_id") @db.Uuid
+  course          Course             @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  slug            String
+  title           String
+  contentMd       String?            @map("content_md")
+  videoUrl        String?            @map("video_url")
+  requiredPlan    LessonRequiredPlan @map("required_plan")
+  order           Int
+  durationSeconds Int                @map("duration_seconds")
+  createdAt       DateTime           @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt       DateTime?          @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@unique([courseId, slug])
+  @@map("lessons")
+}
