@@ -1,6 +1,7 @@
 generator client {
-  provider = "prisma-client"
-  output   = "../src/generated/prisma"
+  provider        = "prisma-client"
+  output          = "../src/generated/prisma"
+  previewFeatures = ["partialIndexes"]
 }
 
 datasource db {
@@ -13,7 +14,7 @@ enum UserRole {
 }
 
 model User {
-  id               String    @id @db.Uuid @default(uuid())
+  id               String    @id @default(uuid()) @db.Uuid
   email            String    @unique
   name             String
   passwordHash     String    @map("password_hash")
@@ -23,19 +24,20 @@ model User {
   updatedAt        DateTime? @updatedAt @map("updated_at") @db.Timestamptz(3)
 
   refreshTokens RefreshToken[]
+  subscriptions Subscription[]
 
   @@map("users")
 }
 
 model RefreshToken {
-  id           String        @id @db.Uuid @default(uuid())
+  id           String        @id @default(uuid()) @db.Uuid
   user         User          @relation(fields: [userId], references: [id], onDelete: Cascade)
   userId       String        @map("user_id") @db.Uuid
   tokenHash    String        @unique @map("token_hash")
   familyId     String        @map("family_id") @db.Uuid
   expiresAt    DateTime      @map("expires_at") @db.Timestamptz(3)
   revokedAt    DateTime?     @map("revoked_at") @db.Timestamptz(3)
-  replacedById String?       @unique @db.Uuid @map("replaced_by_id")
+  replacedById String?       @unique @map("replaced_by_id") @db.Uuid
   replacedBy   RefreshToken? @relation(name: "RefreshTokenReplacement", fields: [replacedById], references: [id], onDelete: SetNull)
   replaces     RefreshToken? @relation("RefreshTokenReplacement")
   createdAt    DateTime      @default(now()) @map("created_at") @db.Timestamptz(3)
@@ -45,4 +47,93 @@ model RefreshToken {
   @@index([userId])
   @@index([familyId])
   @@map("refresh_tokens")
+}
+
+enum PlanCode {
+  FREE
+  PRO_MONTHLY
+  PRO_YEARLY
+}
+
+enum PlanInterval {
+  MONTH
+  YEAR
+}
+
+model Plan {
+  id            String       @id @default(uuid()) @db.Uuid
+  code          PlanCode
+  name          String
+  stripePriceId String?      @unique @map("stripe_price_id")
+  priceCents    Int          @map("price_cents")
+  currency      String
+  interval      PlanInterval
+  trialDays     Int?         @map("trial_days")
+  active        Boolean
+
+  createdAt DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt DateTime? @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  subscriptions Subscription[]
+
+  @@map("plans")
+}
+
+enum SubscriptionStatus {
+  INCOMPLETE
+  TRIALING
+  ACTIVE
+  PAST_DUE
+  CANCELED
+}
+
+model Subscription {
+  id String @id @default(uuid()) @db.Uuid
+
+  userId String @map("user_id") @db.Uuid
+  user   User   @relation(fields: [userId], references: [id], onDelete: NoAction)
+
+  planId String @map("plan_id") @db.Uuid
+  plan   Plan   @relation(fields: [planId], references: [id], onDelete: NoAction)
+
+  stripeSubscriptionId String             @unique @map("stripe_subscription_id")
+  status               SubscriptionStatus
+  currentPeriodEnd     DateTime           @map("current_period_end") @db.Timestamptz(3)
+  cancelAtPeriodEnd    Boolean            @default(false) @map("cancel_at_period_end")
+  graceUntil           DateTime?          @map("grace_until") @db.Timestamptz(3)
+  lastEventAt          DateTime?          @map("last_event_at") @db.Timestamptz(3)
+
+  createdAt DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt DateTime? @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  subscriptionsHistories SubscriptionHistory[]
+
+  @@unique([userId], where: raw("status <> 'CANCELED'"))
+  @@index([status, graceUntil])
+  @@map("subscriptions")
+}
+
+enum SubscriptionHistorySource {
+  WEBHOOK
+  RECONCILIATION
+  ADMIN
+  JOB
+}
+
+model SubscriptionHistory {
+  id String @id @default(uuid()) @db.Uuid
+
+  subscriptionId String       @map("subscription_id") @db.Uuid
+  subscription   Subscription @relation(fields: [subscriptionId], references: [id], onDelete: NoAction)
+
+  fromStatus SubscriptionStatus @map("from_status")
+  toStatus   SubscriptionStatus @map("to_status")
+
+  source        SubscriptionHistorySource
+  stripeEventId String?                   @map("stripe_event_id")
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  @@index([subscriptionId])
+  @@map("subscription_history")
 }
