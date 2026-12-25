@@ -41,7 +41,7 @@ export class AuthService {
       throw new UnauthorizedException("Bad credentials");
     }
     return {
-      accessToken: await this.tokenService.issue(user.id),
+      accessToken: await this.tokenService.issue({ userId: user.id, role: user.role }),
       refreshToken: await this.refreshTokenService.createAndIssue({
         userId: user.id,
         ip,
