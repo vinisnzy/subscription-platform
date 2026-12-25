@@ -6,6 +6,7 @@ import { EnvService } from "../../config/env/env.service";
 import { DatabaseModule } from "../../infra/database/database.module";
 import { AuthController } from "./auth.controller";
 import { AuthService } from "./auth.service";
+import { CookieService } from "./cookie.service";
 import { HashService } from "./hash.service";
 import { RefreshTokenRepository } from "./refresh-token/refresh-token.repository";
 import { RefreshTokenService } from "./refresh-token/refresh-token.service";
@@ -25,7 +26,15 @@ import { UserRepository } from "./user.repository";
     }),
     DatabaseModule,
   ],
-  providers: [HashService, TokenService, RefreshTokenService, AuthService, RefreshTokenRepository, UserRepository],
+  providers: [
+    HashService,
+    TokenService,
+    CookieService,
+    RefreshTokenService,
+    AuthService,
+    RefreshTokenRepository,
+    UserRepository,
+  ],
   controllers: [AuthController],
 })
 export class AuthModule {}
