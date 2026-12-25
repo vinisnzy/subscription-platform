@@ -101,7 +101,7 @@ model Subscription {
   cancelAtPeriodEnd    Boolean            @default(false) @map("cancel_at_period_end")
   graceUntil           DateTime?          @map("grace_until") @db.Timestamptz(3)
   lastEventAt          DateTime?          @map("last_event_at") @db.Timestamptz(3)
-  lastReconcieledAt    DateTime?          @default(now()) @map("last_reconcilied_at") @db.Timestamptz(3)
+  lastReconciledAt     DateTime?          @default(now()) @map("last_reconciled_at") @db.Timestamptz(3)
 
   createdAt DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
   updatedAt DateTime? @updatedAt @map("updated_at") @db.Timestamptz(3)
