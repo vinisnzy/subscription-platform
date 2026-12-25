@@ -7,7 +7,7 @@ import { EnvService } from "../../../config/env/env.service";
 import { Prisma } from "../../../generated/prisma/client";
 import { PrismaService } from "../../../infra/database/prisma.service";
 
-type RefreshTokenCreate = {
+type CreateRefreshTokenInput = {
   userId: string;
   token: string;
   ip: string;
@@ -20,7 +20,7 @@ export class RefreshTokenRepository {
     private readonly env: EnvService,
   ) {}
 
-  async create(data: RefreshTokenCreate, prisma: Prisma.TransactionClient = this.prisma) {
+  async create(data: CreateRefreshTokenInput, prisma: Prisma.TransactionClient = this.prisma) {
     await prisma.refreshToken.create({
       data: {
         userId: data.userId,

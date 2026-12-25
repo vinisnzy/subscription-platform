@@ -3,7 +3,7 @@ import { Injectable } from "@nestjs/common";
 import { Prisma, User } from "../../generated/prisma/client";
 import { PrismaService } from "../../infra/database/prisma.service";
 
-type CreateUser = {
+type CreateUserInput = {
   name: string;
   email: string;
   passwordHash: string;
@@ -13,7 +13,7 @@ type CreateUser = {
 export class UserRepository {
   constructor(private readonly prisma: PrismaService) {}
 
-  async create(data: CreateUser, prisma: Prisma.TransactionClient = this.prisma) {
+  async create(data: CreateUserInput, prisma: Prisma.TransactionClient = this.prisma) {
     await prisma.user.create({ data });
   }
 

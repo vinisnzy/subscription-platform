@@ -4,7 +4,7 @@ import { Injectable } from "@nestjs/common";
 
 import { RefreshTokenRepository } from "./refresh-token.repository";
 
-type CreateAndIssueRequest = {
+type CreateAndIssueRefreshTokenInput = {
   userId: string;
   ip: string;
 };
@@ -13,7 +13,7 @@ type CreateAndIssueRequest = {
 export class RefreshTokenService {
   constructor(private readonly repository: RefreshTokenRepository) {}
 
-  async createAndIssue(data: CreateAndIssueRequest): Promise<string> {
+  async createAndIssue(data: CreateAndIssueRefreshTokenInput): Promise<string> {
     const token = this.generateToken();
     await this.repository.create({ ...data, token });
     return token;
