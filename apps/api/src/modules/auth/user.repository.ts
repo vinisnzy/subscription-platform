@@ -1,6 +1,6 @@
 import { Injectable } from "@nestjs/common";
 
-import { Prisma } from "../../generated/prisma/client";
+import { Prisma, User } from "../../generated/prisma/client";
 import { PrismaService } from "../../infra/database/prisma.service";
 
 type CreateUser = {
@@ -10,11 +10,15 @@ type CreateUser = {
 };
 
 @Injectable()
-export class AuthRepository {
+export class UserRepository {
   constructor(private readonly prisma: PrismaService) {}
 
   async create(data: CreateUser, prisma: Prisma.TransactionClient = this.prisma) {
     await prisma.user.create({ data });
+  }
+
+  async findByEmail(email: string, prisma: Prisma.TransactionClient = this.prisma): Promise<User | null> {
+    return await prisma.user.findUnique({ where: { email } });
   }
 
   async existsByEmail(email: string, prisma: Prisma.TransactionClient = this.prisma): Promise<boolean> {

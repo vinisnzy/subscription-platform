@@ -1,14 +1,31 @@
 import { Module } from "@nestjs/common";
+import { JwtModule } from "@nestjs/jwt";
 
+import { EnvModule } from "../../config/env/env.module";
+import { EnvService } from "../../config/env/env.service";
 import { DatabaseModule } from "../../infra/database/database.module";
 import { AuthController } from "./auth.controller";
-import { AuthRepository } from "./auth.repository";
 import { AuthService } from "./auth.service";
 import { HashService } from "./hash.service";
+import { RefreshTokenRepository } from "./refresh-token/refresh-token.repository";
+import { RefreshTokenService } from "./refresh-token/refresh-token.service";
+import { TokenService } from "./token.service";
+import { UserRepository } from "./user.repository";
 
 @Module({
-  imports: [DatabaseModule],
-  providers: [HashService, AuthService, AuthRepository],
+  imports: [
+    EnvModule,
+    JwtModule.registerAsync({
+      imports: [EnvModule],
+      inject: [EnvService],
+      useFactory: (env: EnvService) => ({
+        secret: env.get("JWT_SECRET"),
+        signOptions: { expiresIn: env.get("ACCESS_TOKEN_EXPIRES_IN_MINUTES") * 60 },
+      }),
+    }),
+    DatabaseModule,
+  ],
+  providers: [HashService, TokenService, RefreshTokenService, AuthService, RefreshTokenRepository, UserRepository],
   controllers: [AuthController],
 })
 export class AuthModule {}
