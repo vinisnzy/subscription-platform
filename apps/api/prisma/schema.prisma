@@ -41,7 +41,6 @@ model RefreshToken {
   replacedBy   RefreshToken? @relation(name: "RefreshTokenReplacement", fields: [replacedById], references: [id], onDelete: SetNull)
   replaces     RefreshToken? @relation("RefreshTokenReplacement")
   createdAt    DateTime      @default(now()) @map("created_at") @db.Timestamptz(3)
-  userAgent    String        @map("user_agent")
   ip           String
 
   @@index([userId])
