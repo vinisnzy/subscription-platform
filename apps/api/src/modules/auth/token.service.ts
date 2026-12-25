@@ -1,9 +1,11 @@
 import { Injectable } from "@nestjs/common";
 import { JwtService } from "@nestjs/jwt";
 
+import { UserRole } from "../../generated/prisma/enums";
+
 type IssueTokenInput = {
   userId: string;
-  role: string;
+  role: UserRole;
 };
 
 @Injectable()
@@ -14,7 +16,7 @@ export class TokenService {
     return this.jwt.signAsync({ sub: data.userId, role: data.role });
   }
 
-  validate(token: string): Promise<{ sub: string }> {
-    return this.jwt.verifyAsync<{ sub: string }>(token);
+  validate(token: string): Promise<{ sub: string; role: UserRole }> {
+    return this.jwt.verifyAsync<{ sub: string; role: UserRole }>(token);
   }
 }
