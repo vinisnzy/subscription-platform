@@ -9,6 +9,7 @@ import { AuthController } from "./auth.controller";
 import { AuthService } from "./auth.service";
 import { CookieService } from "./cookie.service";
 import { JwtAuthGuard } from "./guard/jwt-auth.guard";
+import { RolesGuard } from "./guard/roles.guard";
 import { HashService } from "./hash.service";
 import { RefreshTokenRepository } from "./refresh-token/refresh-token.repository";
 import { RefreshTokenService } from "./refresh-token/refresh-token.service";
@@ -31,6 +32,7 @@ import { UserService } from "./user/user.service";
   ],
   providers: [
     { provide: APP_GUARD, useClass: JwtAuthGuard },
+    { provide: APP_GUARD, useClass: RolesGuard },
     HashService,
     TokenService,
     CookieService,
