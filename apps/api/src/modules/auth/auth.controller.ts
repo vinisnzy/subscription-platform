@@ -41,7 +41,7 @@ export class AuthController {
   }
 
   @Public()
-  @Post("refresh")
+  @Post("session/refresh")
   @HttpCode(HttpStatus.NO_CONTENT)
   async refresh(
     @Res({ passthrough: true }) res: Response,
@@ -50,5 +50,21 @@ export class AuthController {
   ) {
     const { accessToken, refreshToken } = await this.service.refresh(oldRefreshToken, ip);
     this.cookieService.addCookies(res, accessToken, refreshToken);
+  }
+
+  @Public()
+  @Post("session/logout")
+  @HttpCode(HttpStatus.NO_CONTENT)
+  async logout(@Res({ passthrough: true }) res: Response, @Cookie("refreshToken") refreshToken: string) {
+    await this.service.logout(refreshToken);
+    this.cookieService.clearCookies(res);
+  }
+
+  @Public()
+  @Post("session/logout-all")
+  @HttpCode(HttpStatus.NO_CONTENT)
+  async logoutAll(@Res({ passthrough: true }) res: Response, @Cookie("refreshToken") refreshToken: string) {
+    await this.service.logoutAll(refreshToken);
+    this.cookieService.clearCookies(res);
   }
 }

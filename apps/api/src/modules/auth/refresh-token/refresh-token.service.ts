@@ -48,6 +48,10 @@ export class RefreshTokenService {
     await this.repository.revokeAllByFamilyid(familyId);
   }
 
+  async revokeAllByUserId(userId: string) {
+    await this.repository.revokeAllByUserId(userId);
+  }
+
   async revokeTokenByid(
     refreshTokenId: string,
     newRefreshTokenId: string | null = null,

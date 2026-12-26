@@ -30,7 +30,7 @@ import { AuthModule } from "./modules/auth/auth.module";
             return id;
           },
           quietReqLogger: true,
-          redact: ["req.headers.authorization", "req.headers.cookie"],
+          redact: ["req.headers.authorization", "req.headers.cookie", "res.headers.set-cookie"],
           transport:
             env.get("NODE_ENV") === "production" ? undefined : { target: "pino-pretty", options: { singleLine: true } },
         },

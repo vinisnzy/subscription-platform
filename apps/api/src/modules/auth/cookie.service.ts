@@ -15,14 +15,14 @@ export class CookieService {
     });
     res.cookie("refreshToken", refreshToken, {
       ...this.base(),
-      path: "/auth/refresh",
+      path: "/auth/session",
       maxAge: this.env.get("REFRESH_TOKEN_EXPIRES_IN_DAYS") * 24 * 60 * 60 * 1000,
     });
   }
 
   clearCookies(res: Response) {
     res.clearCookie("accessToken", { ...this.base(), path: "/" });
-    res.clearCookie("refreshToken", { ...this.base(), path: "/auth/refresh" });
+    res.clearCookie("refreshToken", { ...this.base(), path: "/auth/session" });
   }
 
   private base(): CookieOptions {

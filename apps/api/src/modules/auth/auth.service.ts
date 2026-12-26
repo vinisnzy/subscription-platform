@@ -82,4 +82,14 @@ export class AuthService {
       return token;
     });
   }
+
+  async logout(token: string) {
+    const refreshToken = await this.refreshTokenService.findByToken(token);
+    await this.refreshTokenService.revokeAllByFamilyId(refreshToken.familyId);
+  }
+
+  async logoutAll(token: string) {
+    const refreshToken = await this.refreshTokenService.findByToken(token);
+    await this.refreshTokenService.revokeAllByUserId(refreshToken.userId);
+  }
 }

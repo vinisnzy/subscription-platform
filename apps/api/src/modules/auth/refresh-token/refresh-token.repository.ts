@@ -51,6 +51,15 @@ export class RefreshTokenRepository {
     });
   }
 
+  async revokeAllByUserId(userId: string, prisma: Prisma.TransactionClient = this.prisma) {
+    await prisma.refreshToken.updateMany({
+      where: { userId, revokedAt: null },
+      data: {
+        revokedAt: new Date(),
+      },
+    });
+  }
+
   async revokeByid(
     id: string,
     newRefreshTokenId: string | null,
