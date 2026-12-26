@@ -1,4 +1,5 @@
 import { Module } from "@nestjs/common";
+import { APP_GUARD } from "@nestjs/core";
 import { JwtModule } from "@nestjs/jwt";
 
 import { EnvModule } from "../../config/env/env.module";
@@ -7,6 +8,7 @@ import { DatabaseModule } from "../../infra/database/database.module";
 import { AuthController } from "./auth.controller";
 import { AuthService } from "./auth.service";
 import { CookieService } from "./cookie.service";
+import { JwtAuthGuard } from "./guard/jwt-auth.guard";
 import { HashService } from "./hash.service";
 import { RefreshTokenRepository } from "./refresh-token/refresh-token.repository";
 import { RefreshTokenService } from "./refresh-token/refresh-token.service";
@@ -27,6 +29,7 @@ import { UserRepository } from "./user.repository";
     DatabaseModule,
   ],
   providers: [
+    { provide: APP_GUARD, useClass: JwtAuthGuard },
     HashService,
     TokenService,
     CookieService,
