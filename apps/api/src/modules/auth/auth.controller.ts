@@ -1,8 +1,9 @@
 import { Body, Controller, Get, HttpCode, HttpStatus, Ip, Post, Res } from "@nestjs/common";
-import { type Response } from "express";
+import type { Response } from "express";
 
 import { AuthService } from "./auth.service";
 import { CookieService } from "./cookie.service";
+import { Cookie } from "./decorator/cookie.decorator";
 import { CurrentUserId } from "./decorator/current-user-id.decorator";
 import { Public } from "./decorator/public.decorator";
 import { LoginDto } from "./dtos/login.dto";
@@ -37,5 +38,17 @@ export class AuthController {
   @HttpCode(HttpStatus.OK)
   async me(@CurrentUserId() userId: string): Promise<UserResponseDto> {
     return await this.userService.findById(userId);
+  }
+
+  @Public()
+  @Post("refresh")
+  @HttpCode(HttpStatus.NO_CONTENT)
+  async refresh(
+    @Res({ passthrough: true }) res: Response,
+    @Cookie("refreshToken") oldRefreshToken: string,
+    @Ip() ip: string,
+  ) {
+    const { accessToken, refreshToken } = await this.service.refresh(oldRefreshToken, ip);
+    this.cookieService.addCookies(res, accessToken, refreshToken);
   }
 }

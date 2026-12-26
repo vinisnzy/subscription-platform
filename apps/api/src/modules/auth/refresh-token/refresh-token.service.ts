@@ -1,10 +1,12 @@
-import { randomBytes } from "node:crypto";
+import { createHash, randomBytes } from "node:crypto";
 
-import { Injectable } from "@nestjs/common";
+import { Injectable, UnauthorizedException } from "@nestjs/common";
 
+import { Prisma, RefreshToken } from "../../../generated/prisma/client";
 import { RefreshTokenRepository } from "./refresh-token.repository";
 
-type CreateAndIssueRefreshTokenInput = {
+type CreateRefreshTokenInput = {
+  familyId?: string;
   userId: string;
   ip: string;
 };
@@ -13,13 +15,44 @@ type CreateAndIssueRefreshTokenInput = {
 export class RefreshTokenService {
   constructor(private readonly repository: RefreshTokenRepository) {}
 
-  async createAndIssue(data: CreateAndIssueRefreshTokenInput): Promise<string> {
-    const token = this.generateToken();
-    await this.repository.create({ ...data, token });
+  async createAndIssue(data: CreateRefreshTokenInput): Promise<string> {
+    const { token } = await this.create(data);
     return token;
   }
 
-  generateToken(): string {
+  async create(
+    data: CreateRefreshTokenInput,
+    tx?: Prisma.TransactionClient,
+  ): Promise<{ refreshToken: RefreshToken; token: string }> {
+    const token = this.generateToken();
+    const refreshToken = await this.repository.create({ ...data, tokenHash: this.hashToken(token) }, tx);
+    return { refreshToken, token };
+  }
+
+  private generateToken(): string {
     return randomBytes(32).toString("base64url");
+  }
+
+  private hashToken(token: string): string {
+    return createHash("sha256").update(token).digest("hex");
+  }
+
+  async findByToken(token: string): Promise<RefreshToken> {
+    const tokenHash = this.hashToken(token);
+    const refreshToken = await this.repository.findByTokenHash(tokenHash);
+    if (refreshToken === null || refreshToken.expiresAt < new Date()) throw new UnauthorizedException();
+    return refreshToken;
+  }
+
+  async revokeAllByFamilyId(familyId: string) {
+    await this.repository.revokeAllByFamilyid(familyId);
+  }
+
+  async revokeTokenByid(
+    refreshTokenId: string,
+    newRefreshTokenId: string | null = null,
+    tx?: Prisma.TransactionClient,
+  ): Promise<boolean> {
+    return await this.repository.revokeByid(refreshTokenId, newRefreshTokenId, tx);
   }
 }

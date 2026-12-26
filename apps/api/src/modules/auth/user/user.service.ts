@@ -29,13 +29,11 @@ export class UserService {
     };
   }
 
-  findByEmail(email: string) {
-    const user = this.repository.findByEmail(email);
-    if (user === null) throw new NotFoundException(`User not found with email: ${email}`);
-    return user;
+  async findByEmail(email: string): Promise<User | null> {
+    return await this.repository.findByEmail(email);
   }
 
-  existsByEmail(email: string) {
+  existsByEmail(email: string): Promise<boolean> {
     return this.repository.existsByEmail(email);
   }
 }
