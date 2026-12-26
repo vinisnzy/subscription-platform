@@ -13,7 +13,8 @@ import { HashService } from "./hash.service";
 import { RefreshTokenRepository } from "./refresh-token/refresh-token.repository";
 import { RefreshTokenService } from "./refresh-token/refresh-token.service";
 import { TokenService } from "./token.service";
-import { UserRepository } from "./user.repository";
+import { UserRepository } from "./user/user.repository";
+import { UserService } from "./user/user.service";
 
 @Module({
   imports: [
@@ -33,6 +34,7 @@ import { UserRepository } from "./user.repository";
     HashService,
     TokenService,
     CookieService,
+    UserService,
     RefreshTokenService,
     AuthService,
     RefreshTokenRepository,

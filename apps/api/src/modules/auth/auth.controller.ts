@@ -1,17 +1,21 @@
-import { Body, Controller, HttpCode, HttpStatus, Ip, Post, Res } from "@nestjs/common";
+import { Body, Controller, Get, HttpCode, HttpStatus, Ip, Post, Res } from "@nestjs/common";
 import { type Response } from "express";
 
 import { AuthService } from "./auth.service";
 import { CookieService } from "./cookie.service";
+import { CurrentUserId } from "./decorator/current-user-id.decorator";
 import { Public } from "./decorator/public.decorator";
 import { LoginDto } from "./dtos/login.dto";
 import { RegisterDto } from "./dtos/register.dto";
+import { UserResponseDto } from "./dtos/user-response.dto";
+import { UserService } from "./user/user.service";
 
 @Controller("auth")
 export class AuthController {
   constructor(
     private readonly service: AuthService,
     private readonly cookieService: CookieService,
+    private readonly userService: UserService,
   ) {}
 
   @Public()
@@ -27,5 +31,11 @@ export class AuthController {
   async login(@Res({ passthrough: true }) res: Response, @Ip() ip: string, @Body() data: LoginDto) {
     const { accessToken, refreshToken } = await this.service.login(data, ip);
     this.cookieService.addCookies(res, accessToken, refreshToken);
+  }
+
+  @Get("me")
+  @HttpCode(HttpStatus.OK)
+  async me(@CurrentUserId() userId: string): Promise<UserResponseDto> {
+    return await this.userService.findById(userId);
   }
 }

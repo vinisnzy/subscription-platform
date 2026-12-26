@@ -6,12 +6,12 @@ import { RegisterDto } from "./dtos/register.dto";
 import { HashService } from "./hash.service";
 import { RefreshTokenService } from "./refresh-token/refresh-token.service";
 import { TokenService } from "./token.service";
-import { UserRepository } from "./user.repository";
+import { UserService } from "./user/user.service";
 
 @Injectable()
 export class AuthService {
   constructor(
-    private readonly userRepository: UserRepository,
+    private readonly userService: UserService,
     private readonly hashService: HashService,
     private readonly tokenService: TokenService,
     private readonly refreshTokenService: RefreshTokenService,
@@ -19,16 +19,16 @@ export class AuthService {
 
   async register(data: RegisterDto) {
     const email = data.email.trim().toLowerCase();
-    if (await this.userRepository.existsByEmail(email)) {
+    if (await this.userService.existsByEmail(email)) {
       throw new ConflictException("E-mail already registered"); // TODO: Change to custom exception
     }
     const passwordHash = await this.hashService.hash(data.password);
-    await this.userRepository.create({ name: data.name, email, passwordHash });
+    await this.userService.create({ name: data.name, email, passwordHash });
   }
 
   async login(data: LoginDto, ip: string): Promise<LoginResponse> {
     const email = data.email.trim().toLowerCase();
-    const user = await this.userRepository.findByEmail(email);
+    const user = await this.userService.findByEmail(email);
     if (user == null) {
       // Prevent timing attacks by running password verification even when user doesn't exist
       const DUMMY_HASH =
