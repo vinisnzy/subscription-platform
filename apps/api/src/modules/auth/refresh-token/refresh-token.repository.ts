@@ -3,9 +3,9 @@ import { randomUUID } from "node:crypto";
 import { Injectable } from "@nestjs/common";
 import { addDays } from "date-fns";
 
-import { EnvService } from "../../../config/env/env.service";
-import { Prisma, RefreshToken } from "../../../generated/prisma/client";
-import { PrismaService } from "../../../infra/database/prisma.service";
+import { EnvService } from "@/config/env/env.service";
+import { Prisma, RefreshToken } from "@/generated/prisma/client";
+import { PrismaService } from "@/infra/database/prisma.service";
 
 type CreateRefreshTokenInput = {
   familyId?: string;

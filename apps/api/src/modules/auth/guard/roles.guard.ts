@@ -2,8 +2,8 @@ import { CanActivate, ExecutionContext, ForbiddenException, Injectable } from "@
 import { Reflector } from "@nestjs/core";
 import { type Request } from "express";
 
-import { UserRole } from "../../../generated/prisma/enums";
-import { ROLES } from "../decorator/roles.decorator";
+import { UserRole } from "@/generated/prisma/enums";
+import { ROLES } from "@/modules/auth/decorator/roles.decorator";
 
 @Injectable()
 export class RolesGuard implements CanActivate {

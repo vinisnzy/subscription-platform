@@ -1,6 +1,7 @@
 import { Module } from "@nestjs/common";
 
-import { EnvModule } from "../../config/env/env.module";
+import { EnvModule } from "@/config/env/env.module";
+
 import { PrismaService } from "./prisma.service";
 import { TransactionManager } from "./transaction-manager";
 

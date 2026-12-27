@@ -15,7 +15,10 @@
     "noImplicitAny": false,
     "strictBindCallApply": false,
     "noFallthroughCasesInSwitch": false,
-    "types": ["node", "jest"]
+    "types": ["node", "jest"],
+    "paths": {
+      "@/*": ["./src/*"]
+    }
   },
   "include": ["./src", "./prisma.config.ts", "./prisma/seed.ts", "./prisma/seed"]
 }

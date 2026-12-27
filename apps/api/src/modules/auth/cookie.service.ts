@@ -1,7 +1,7 @@
 import { Injectable } from "@nestjs/common";
 import { CookieOptions, Response } from "express";
 
-import { EnvService } from "../../config/env/env.service";
+import { EnvService } from "@/config/env/env.service";
 
 @Injectable()
 export class CookieService {

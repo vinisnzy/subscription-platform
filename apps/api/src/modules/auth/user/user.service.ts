@@ -1,7 +1,8 @@
 import { Injectable, NotFoundException } from "@nestjs/common";
 
-import { User } from "../../../generated/prisma/client";
-import { type UserResponseDto } from "../dtos/user-response.dto";
+import { User } from "@/generated/prisma/client";
+import { type UserResponseDto } from "@/modules/auth/dtos/user-response.dto";
+
 import { UserRepository } from "./user.repository";
 
 export type CreateUserInput = {

@@ -2,9 +2,10 @@ import { Module } from "@nestjs/common";
 import { APP_GUARD } from "@nestjs/core";
 import { JwtModule } from "@nestjs/jwt";
 
-import { EnvModule } from "../../config/env/env.module";
-import { EnvService } from "../../config/env/env.service";
-import { DatabaseModule } from "../../infra/database/database.module";
+import { EnvModule } from "@/config/env/env.module";
+import { EnvService } from "@/config/env/env.service";
+import { DatabaseModule } from "@/infra/database/database.module";
+
 import { AuthController } from "./auth.controller";
 import { AuthService } from "./auth.service";
 import { CookieService } from "./cookie.service";

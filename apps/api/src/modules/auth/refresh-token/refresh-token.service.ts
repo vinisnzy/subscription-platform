@@ -2,7 +2,8 @@ import { createHash, randomBytes } from "node:crypto";
 
 import { Injectable, UnauthorizedException } from "@nestjs/common";
 
-import { Prisma, RefreshToken } from "../../../generated/prisma/client";
+import { Prisma, RefreshToken } from "@/generated/prisma/client";
+
 import { RefreshTokenRepository } from "./refresh-token.repository";
 
 type CreateRefreshTokenInput = {

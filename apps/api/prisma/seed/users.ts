@@ -1,6 +1,7 @@
 import * as argon2 from "argon2";
 
-import { PrismaClient, UserRole } from "../../src/generated/prisma/client";
+import { PrismaClient, UserRole } from "@/generated/prisma/client";
+
 import { requireEnvVar } from "../seed";
 
 export async function seedUsers(prisma: PrismaClient) {

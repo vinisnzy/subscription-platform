@@ -1,4 +1,5 @@
-import { Prisma, PrismaClient } from "../../src/generated/prisma/client";
+import { Prisma, PrismaClient } from "@/generated/prisma/client";
+
 import { requireEnvVar } from "../seed";
 
 const plans: Prisma.PlanCreateInput[] = [

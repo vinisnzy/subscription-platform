@@ -1,4 +1,4 @@
-import { Prisma, PrismaClient } from "../../src/generated/prisma/client";
+import { Prisma, PrismaClient } from "@/generated/prisma/client";
 
 type LessonSeed = Prisma.LessonCreateWithoutCourseInput;
 type CourseSeed = Omit<Prisma.CourseCreateInput, "lessons"> & { lessons: LessonSeed[] };

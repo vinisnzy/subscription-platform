@@ -1,8 +1,9 @@
 import { ConflictException, Injectable, UnauthorizedException } from "@nestjs/common";
 import { type LoginResponse } from "@subscription-platform/schemas";
 
-import { RefreshToken } from "../../generated/prisma/client";
-import { TransactionManager } from "../../infra/database/transaction-manager";
+import { RefreshToken } from "@/generated/prisma/client";
+import { TransactionManager } from "@/infra/database/transaction-manager";
+
 import { LoginDto } from "./dtos/login.dto";
 import { RegisterDto } from "./dtos/register.dto";
 import { HashService } from "./hash.service";

@@ -1,7 +1,7 @@
 import { Injectable } from "@nestjs/common";
 import { JwtService } from "@nestjs/jwt";
 
-import { UserRole } from "../../generated/prisma/enums";
+import { UserRole } from "@/generated/prisma/enums";
 
 type IssueTokenInput = {
   userId: string;
