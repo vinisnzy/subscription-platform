@@ -20,5 +20,5 @@
       "@/*": ["./src/*"]
     }
   },
-  "include": ["./src", "./prisma.config.ts", "./prisma/seed.ts", "./prisma/seed"]
+  "include": ["./src", "./test", "./prisma.config.ts", "./prisma/seed.ts", "./prisma/seed"]
 }
