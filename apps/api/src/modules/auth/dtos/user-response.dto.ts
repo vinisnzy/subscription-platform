@@ -1,8 +1,4 @@
-import { UserRole } from "@/generated/prisma/enums";
+import { userResponseSchema } from "@subscription-platform/schemas";
+import { createZodDto } from "nestjs-zod";
 
-export type UserResponseDto = {
-  id: string;
-  email: string;
-  name: string;
-  role: UserRole;
-};
+export class UserResponseDto extends createZodDto(userResponseSchema) {}

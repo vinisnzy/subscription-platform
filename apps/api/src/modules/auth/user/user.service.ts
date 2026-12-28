@@ -1,15 +1,9 @@
 import { Injectable, NotFoundException } from "@nestjs/common";
+import { UserResponse } from "@subscription-platform/schemas";
 
 import { User } from "@/generated/prisma/client";
-import { type UserResponseDto } from "@/modules/auth/dtos/user-response.dto";
 
-import { UserRepository } from "./user.repository";
-
-export type CreateUserInput = {
-  name: string;
-  email: string;
-  passwordHash: string;
-};
+import { CreateUserInput, UserRepository } from "./user.repository";
 
 @Injectable()
 export class UserService {
@@ -19,7 +13,7 @@ export class UserService {
     return this.repository.create(data);
   }
 
-  async findById(id: string): Promise<UserResponseDto> {
+  async findById(id: string): Promise<UserResponse> {
     const user = await this.repository.findById(id);
     if (user === null) throw new NotFoundException(`User not found with id: ${id}`);
     return {

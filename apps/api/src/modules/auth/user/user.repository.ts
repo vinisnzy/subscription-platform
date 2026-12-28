@@ -3,7 +3,11 @@ import { Injectable } from "@nestjs/common";
 import { Prisma, User } from "@/generated/prisma/client";
 import { PrismaService } from "@/infra/database/prisma.service";
 
-import { CreateUserInput } from "./user.service";
+export type CreateUserInput = {
+  name: string;
+  email: string;
+  passwordHash: string;
+};
 
 @Injectable()
 export class UserRepository {
