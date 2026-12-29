@@ -12,9 +12,11 @@ import { envSchema } from "./config/env/env.schema";
 import { EnvService } from "./config/env/env.service";
 import { DatabaseModule } from "./infra/database/database.module";
 import { AuthModule } from "./modules/auth/auth.module";
+import { HealthModule } from "./modules/health/health.module";
 
 @Module({
   imports: [
+    HealthModule,
     ConfigModule.forRoot({
       validate: (env) => envSchema.parse(env),
       isGlobal: true,
