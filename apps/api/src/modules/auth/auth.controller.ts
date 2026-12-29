@@ -1,4 +1,5 @@
 import { Body, Controller, Get, HttpCode, HttpStatus, Ip, Post, Res } from "@nestjs/common";
+import { Throttle } from "@nestjs/throttler";
 import type { Response } from "express";
 
 import { AuthService } from "./auth.service";
@@ -20,6 +21,7 @@ export class AuthController {
   ) {}
 
   @Public()
+  @Throttle({ default: { limit: 10, ttl: 60_000 } })
   @Post("register")
   @HttpCode(HttpStatus.CREATED)
   async register(@Body() data: RegisterDto) {
@@ -27,6 +29,7 @@ export class AuthController {
   }
 
   @Public()
+  @Throttle({ default: { limit: 10, ttl: 60_000 } })
   @Post("login")
   @HttpCode(HttpStatus.NO_CONTENT)
   async login(@Res({ passthrough: true }) res: Response, @Ip() ip: string, @Body() data: LoginDto) {
