@@ -1,7 +1,8 @@
 import { createHash, randomBytes } from "node:crypto";
 
-import { Injectable, UnauthorizedException } from "@nestjs/common";
+import { Injectable } from "@nestjs/common";
 
+import { UnauthorizedError } from "@/common/errors/unauthorized.error";
 import { Prisma, RefreshToken } from "@/generated/prisma/client";
 
 import { RefreshTokenRepository } from "./refresh-token.repository";
@@ -41,7 +42,7 @@ export class RefreshTokenService {
   async findByToken(token: string): Promise<RefreshToken> {
     const tokenHash = this.hashToken(token);
     const refreshToken = await this.repository.findByTokenHash(tokenHash);
-    if (refreshToken === null || refreshToken.expiresAt < new Date()) throw new UnauthorizedException();
+    if (refreshToken === null || refreshToken.expiresAt < new Date()) throw new UnauthorizedError();
     return refreshToken;
   }
 

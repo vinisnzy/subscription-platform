@@ -1,7 +1,8 @@
-import { CanActivate, ExecutionContext, Injectable, UnauthorizedException } from "@nestjs/common";
+import { CanActivate, ExecutionContext, Injectable } from "@nestjs/common";
 import { Reflector } from "@nestjs/core";
 import { type Request } from "express";
 
+import { UnauthorizedError } from "@/common/errors/unauthorized.error";
 import { PUBLIC } from "@/modules/auth/decorator/public.decorator";
 import { TokenService } from "@/modules/auth/token.service";
 
@@ -17,13 +18,13 @@ export class JwtAuthGuard implements CanActivate {
     const req = context.switchToHttp().getRequest<Request>();
     const cookies = req.cookies as Record<string, string | undefined>;
     const accessToken = cookies.accessToken;
-    if (!accessToken) throw new UnauthorizedException();
+    if (!accessToken) throw new UnauthorizedError();
     try {
       const claims = await this.tokenService.validate(accessToken);
       req.user = { id: claims.sub, role: claims.role };
       return true;
     } catch {
-      throw new UnauthorizedException();
+      throw new UnauthorizedError();
     }
   }
 

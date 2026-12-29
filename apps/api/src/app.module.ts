@@ -2,10 +2,11 @@ import { randomUUID } from "node:crypto";
 
 import { Module } from "@nestjs/common";
 import { ConfigModule } from "@nestjs/config";
-import { APP_PIPE } from "@nestjs/core";
+import { APP_FILTER, APP_PIPE } from "@nestjs/core";
 import { LoggerModule } from "nestjs-pino";
 import { ZodValidationPipe } from "nestjs-zod";
 
+import { DomainExceptionsFilter } from "./common/errors/filters/domain-exceptions.filter";
 import { EnvModule } from "./config/env/env.module";
 import { envSchema } from "./config/env/env.schema";
 import { EnvService } from "./config/env/env.service";
@@ -40,6 +41,9 @@ import { AuthModule } from "./modules/auth/auth.module";
     DatabaseModule,
     AuthModule,
   ],
-  providers: [{ provide: APP_PIPE, useClass: ZodValidationPipe }],
+  providers: [
+    { provide: APP_FILTER, useClass: DomainExceptionsFilter },
+    { provide: APP_PIPE, useClass: ZodValidationPipe },
+  ],
 })
 export class AppModule {}
