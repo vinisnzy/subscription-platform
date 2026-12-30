@@ -1,0 +1,23 @@
+import { Injectable } from "@nestjs/common";
+import { PaginationQuery } from "@subscription-platform/schemas";
+
+import { Prisma } from "@/generated/prisma/client";
+import { PrismaService } from "@/infra/database/prisma.service";
+
+@Injectable()
+export class CourseRepository {
+  constructor(private prisma: PrismaService) {}
+
+  async findAll({ page, limit }: PaginationQuery, prisma: Prisma.TransactionClient = this.prisma) {
+    return await prisma.$transaction([
+      prisma.course.findMany({
+        where: { published: true },
+        include: { _count: { select: { lessons: true } } },
+        orderBy: { order: "asc" },
+        skip: (page - 1) * limit,
+        take: limit,
+      }),
+      prisma.course.count({ where: { published: true } }),
+    ]);
+  }
+}

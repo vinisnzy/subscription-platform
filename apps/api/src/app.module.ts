@@ -13,6 +13,7 @@ import { envSchema } from "./config/env/env.schema";
 import { EnvService } from "./config/env/env.service";
 import { DatabaseModule } from "./infra/database/database.module";
 import { AuthModule } from "./modules/auth/auth.module";
+import { CourseModule } from "./modules/course/course.module";
 import { HealthModule } from "./modules/health/health.module";
 
 @Module({
@@ -46,6 +47,7 @@ import { HealthModule } from "./modules/health/health.module";
     EnvModule,
     DatabaseModule,
     AuthModule,
+    CourseModule,
   ],
   providers: [
     { provide: APP_FILTER, useClass: DomainExceptionsFilter },
