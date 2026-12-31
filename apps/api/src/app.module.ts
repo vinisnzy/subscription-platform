@@ -15,6 +15,7 @@ import { DatabaseModule } from "./infra/database/database.module";
 import { AuthModule } from "./modules/auth/auth.module";
 import { CourseModule } from "./modules/course/course.module";
 import { HealthModule } from "./modules/health/health.module";
+import { SubscriptionModule } from "./modules/subscription/subscription.module";
 
 @Module({
   imports: [
@@ -47,6 +48,7 @@ import { HealthModule } from "./modules/health/health.module";
     EnvModule,
     DatabaseModule,
     AuthModule,
+    SubscriptionModule,
     CourseModule,
   ],
   providers: [

@@ -37,4 +37,9 @@ export class UserRepository {
     const user = await prisma.user.findUnique({ where: { email } });
     return user !== null;
   }
+
+  async existsById(id: string, prisma: Prisma.TransactionClient = this.prisma): Promise<boolean> {
+    const user = await prisma.user.findUnique({ where: { id } });
+    return user !== null;
+  }
 }

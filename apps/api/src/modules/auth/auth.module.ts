@@ -44,5 +44,6 @@ import { UserService } from "./user/user.service";
     UserRepository,
   ],
   controllers: [AuthController],
+  exports: [UserService],
 })
 export class AuthModule {}

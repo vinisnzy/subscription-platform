@@ -32,4 +32,8 @@ export class UserService {
   existsByEmail(email: string): Promise<boolean> {
     return this.repository.existsByEmail(email);
   }
+
+  existsById(id: string): Promise<boolean> {
+    return this.repository.existsById(id);
+  }
 }

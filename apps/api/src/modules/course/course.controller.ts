@@ -1,7 +1,8 @@
-import { Controller, Get, Query } from "@nestjs/common";
+import { Controller, Get, Param, Query } from "@nestjs/common";
 
 import { PaginationQueryDto } from "@/common/dtos/pagination";
 
+import { CurrentUserId } from "../auth/decorator/current-user-id.decorator";
 import { Public } from "../auth/decorator/public.decorator";
 import { CourseService } from "./course.service";
 import { PaginatedCoursesWithoutLessonsResponseDto } from "./dtos/course-without-lessons-response.dto";
@@ -14,5 +15,11 @@ export class CourseController {
   @Get("")
   async findAll(@Query() query: PaginationQueryDto): Promise<PaginatedCoursesWithoutLessonsResponseDto> {
     return await this.service.findAll(query);
+  }
+
+  @Public()
+  @Get("slug/:slug")
+  async findBySlug(@Param("slug") slug: string, @CurrentUserId({ optional: true }) userId?: string) {
+    return await this.service.findBySlug(slug, userId);
   }
 }

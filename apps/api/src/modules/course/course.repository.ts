@@ -20,4 +20,11 @@ export class CourseRepository {
       prisma.course.count({ where: { published: true } }),
     ]);
   }
+
+  async findBySlug(slug: string, prisma: Prisma.TransactionClient = this.prisma) {
+    return await prisma.course.findUnique({
+      where: { slug, published: true },
+      include: { lessons: { orderBy: { order: "asc" } } },
+    });
+  }
 }

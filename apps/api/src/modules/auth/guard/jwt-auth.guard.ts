@@ -14,18 +14,20 @@ export class JwtAuthGuard implements CanActivate {
   ) {}
 
   async canActivate(context: ExecutionContext): Promise<boolean> {
-    if (this.isPublic(context)) return true;
     const req = context.switchToHttp().getRequest<Request>();
     const cookies = req.cookies as Record<string, string | undefined>;
     const accessToken = cookies.accessToken;
-    if (!accessToken) throw new UnauthorizedError();
-    try {
-      const claims = await this.tokenService.validate(accessToken);
-      req.user = { id: claims.sub, role: claims.role };
-      return true;
-    } catch {
-      throw new UnauthorizedError();
+    if (accessToken) {
+      try {
+        const claims = await this.tokenService.validate(accessToken);
+        req.user = { id: claims.sub, role: claims.role };
+        return true;
+      } catch {
+        if (!this.isPublic(context)) throw new UnauthorizedError();
+      }
     }
+    if (this.isPublic(context)) return true;
+    throw new UnauthorizedError();
   }
 
   private isPublic(context: ExecutionContext): boolean {
