@@ -6,6 +6,7 @@ import { PrismaClient } from "@/generated/prisma/client";
 
 import { seedCourses } from "./seed/courses";
 import { seedPlans } from "./seed/plans";
+import { seedSubscriptions } from "./seed/subscriptions";
 import { seedUsers } from "./seed/users";
 
 export function requireEnvVar(envVar: string): string {
@@ -21,6 +22,7 @@ const prisma: PrismaClient = new PrismaClient({
 async function seed() {
   await seedPlans(prisma);
   await seedUsers(prisma);
+  await seedSubscriptions(prisma);
   await seedCourses(prisma);
 }
 
