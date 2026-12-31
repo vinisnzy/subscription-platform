@@ -22,4 +22,14 @@ export class CourseController {
   async findBySlug(@Param("slug") slug: string, @CurrentUserId({ optional: true }) userId?: string) {
     return await this.service.findBySlug(slug, userId);
   }
+
+  @Public()
+  @Get(":courseSlug/lessons/:lessonSlug")
+  async findLesson(
+    @Param("courseSlug") courseSlug: string,
+    @Param("lessonSlug") lessonSlug: string,
+    @CurrentUserId({ optional: true }) userId?: string,
+  ) {
+    return await this.service.findLesson(courseSlug, lessonSlug, userId);
+  }
 }

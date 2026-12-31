@@ -8,6 +8,7 @@ import { LoggerModule } from "nestjs-pino";
 import { ZodValidationPipe } from "nestjs-zod";
 
 import { DomainExceptionsFilter } from "./common/errors/filters/domain-exceptions.filter";
+import { RequiredPlanExceptionsFilter } from "./common/errors/filters/required-plan-exceptions.filter";
 import { EnvModule } from "./config/env/env.module";
 import { envSchema } from "./config/env/env.schema";
 import { EnvService } from "./config/env/env.service";
@@ -53,6 +54,7 @@ import { SubscriptionModule } from "./modules/subscription/subscription.module";
   ],
   providers: [
     { provide: APP_FILTER, useClass: DomainExceptionsFilter },
+    { provide: APP_FILTER, useClass: RequiredPlanExceptionsFilter },
     { provide: APP_PIPE, useClass: ZodValidationPipe },
     { provide: APP_GUARD, useClass: ThrottlerGuard },
   ],

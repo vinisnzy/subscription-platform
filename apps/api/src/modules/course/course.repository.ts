@@ -1,7 +1,7 @@
 import { Injectable } from "@nestjs/common";
 import { PaginationQuery } from "@subscription-platform/schemas";
 
-import { Prisma } from "@/generated/prisma/client";
+import { Lesson, Prisma } from "@/generated/prisma/client";
 import { PrismaService } from "@/infra/database/prisma.service";
 
 @Injectable()
@@ -25,6 +25,16 @@ export class CourseRepository {
     return await prisma.course.findUnique({
       where: { slug, published: true },
       include: { lessons: { orderBy: { order: "asc" } } },
+    });
+  }
+
+  async findLesson(
+    courseSlug: string,
+    lessonSlug: string,
+    prisma: Prisma.TransactionClient = this.prisma,
+  ): Promise<Lesson | null> {
+    return await prisma.lesson.findFirst({
+      where: { slug: lessonSlug, course: { slug: courseSlug, published: true } },
     });
   }
 }

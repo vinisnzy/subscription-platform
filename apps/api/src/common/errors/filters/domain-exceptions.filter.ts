@@ -3,7 +3,7 @@ import { type Response } from "express";
 
 import { DomainError, ErrorKind } from "../domain.error";
 
-const STATUS_BY_KIND: Record<ErrorKind, HttpStatus> = {
+export const STATUS_BY_KIND: Record<ErrorKind, HttpStatus> = {
   not_found: HttpStatus.NOT_FOUND,
   conflict: HttpStatus.CONFLICT,
   unauthorized: HttpStatus.UNAUTHORIZED,

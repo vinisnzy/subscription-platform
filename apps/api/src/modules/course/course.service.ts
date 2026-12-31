@@ -3,21 +3,22 @@ import {
   CourseResponse,
   CourseWithoutLessonsResponse,
   LessonInCourseResponse,
+  LessonResponse,
   PaginatedResponse,
   PaginationQuery,
 } from "@subscription-platform/schemas";
 
 import { NotFoundError } from "@/common/errors/not-found.error";
+import { RequiredPlanError } from "@/common/errors/required-plan.error";
+import { UnauthorizedError } from "@/common/errors/unauthorized.error";
 
 import { AccessPolicyService } from "../subscription/access-policy.service";
-import { SubscriptionService } from "../subscription/subscription.service";
 import { CourseRepository } from "./course.repository";
 
 @Injectable()
 export class CourseService {
   constructor(
     private repository: CourseRepository,
-    private subscriptionService: SubscriptionService,
     private accessPolicyService: AccessPolicyService,
   ) {}
 
@@ -45,7 +46,7 @@ export class CourseService {
     const course = await this.repository.findBySlug(slug);
     if (!course) throw new NotFoundError("Course");
 
-    const isPro = await this.userIsPro(userId);
+    const isPro = await this.accessPolicyService.userIsPro(userId);
     const lessons: LessonInCourseResponse[] = course.lessons.map((lesson) => ({
       id: lesson.id,
       title: lesson.title,
@@ -67,11 +68,24 @@ export class CourseService {
     };
   }
 
-  private async userIsPro(userId?: string): Promise<boolean> {
-    if (userId) {
-      const subscriptions = await this.subscriptionService.getByUserId(userId);
-      return subscriptions.some((s) => this.accessPolicyService.hasProAccess(s, new Date()));
+  async findLesson(courseSlug: string, lessonSlug: string, userId?: string): Promise<LessonResponse> {
+    const lesson = await this.repository.findLesson(courseSlug, lessonSlug);
+    if (!lesson) throw new NotFoundError("Lesson");
+
+    if (lesson.requiredPlan === "PRO") {
+      if (!userId) throw new UnauthorizedError();
+      if (!(await this.accessPolicyService.userIsPro(userId))) throw new RequiredPlanError();
     }
-    return false;
+
+    return {
+      id: lesson.id,
+      title: lesson.title,
+      slug: lesson.slug,
+      requiredPlan: lesson.requiredPlan,
+      durationSeconds: lesson.durationSeconds,
+      order: lesson.order,
+      contentMd: lesson.contentMd ?? undefined,
+      videoUrl: lesson.videoUrl ?? undefined,
+    };
   }
 }
