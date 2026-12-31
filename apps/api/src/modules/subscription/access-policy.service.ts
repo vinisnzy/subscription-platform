@@ -4,7 +4,7 @@ import { Prisma, SubscriptionStatus } from "@/generated/prisma/client";
 
 import { SubscriptionService } from "./subscription.service";
 
-type SubscriptionWithPlan = Prisma.SubscriptionGetPayload<{ include: { plan: true } }>;
+export type SubscriptionWithPlan = Prisma.SubscriptionGetPayload<{ include: { plan: true } }>;
 
 @Injectable()
 export class AccessPolicyService {
